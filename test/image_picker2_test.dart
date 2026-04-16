@@ -1,29 +1,43 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image_picker2/image_picker2.dart';
-import 'package:image_picker2/image_picker2_platform_interface.dart';
-import 'package:image_picker2/image_picker2_method_channel.dart';
+import 'package:image_picker2_plus/image_picker2.dart';
+import 'package:image_picker2_plus/image_picker2_platform_interface.dart';
+import 'package:image_picker2_plus/image_picker2_method_channel.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
-class MockImagePicker2Platform
-    with MockPlatformInterfaceMixin
-    implements ImagePicker2Platform {
+class _MockImagePicker2Platform with MockPlatformInterfaceMixin implements ImagePicker2Platform {
+  List<String>? lastLimitCalls;
 
   @override
-  Future<String?> getPlatformVersion() => Future.value('42');
+  Future<List<String>?> pickMedia({
+    required int limit,
+    PickerMediaType type = PickerMediaType.image,
+    int? maxWidth,
+    int? quality,
+  }) async {
+    lastLimitCalls = <String>['$limit', type.name, '${maxWidth ?? ''}', '${quality ?? ''}'];
+    return <String>['/tmp/file1.jpg', '/tmp/file2.jpg'];
+  }
 }
 
 void main() {
-  final ImagePicker2Platform initialPlatform = ImagePicker2Platform.instance;
-
   test('$MethodChannelImagePicker2 is the default instance', () {
-    expect(initialPlatform, isInstanceOf<MethodChannelImagePicker2>());
+    expect(ImagePicker2Platform.instance, isA<MethodChannelImagePicker2>());
   });
 
-  test('getPlatformVersion', () async {
-    ImagePicker2 imagePicker2Plugin = ImagePicker2();
-    MockImagePicker2Platform fakePlatform = MockImagePicker2Platform();
+  test('pickMedia delegates to platform interface', () async {
+    final _MockImagePicker2Platform fakePlatform = _MockImagePicker2Platform();
     ImagePicker2Platform.instance = fakePlatform;
 
-    expect(await imagePicker2Plugin.getPlatformVersion(), '42');
+    final result = await ImagePicker2.pickMedia(
+      limit: 3,
+      type: PickerMediaType.video,
+      maxWidth: 800,
+      quality: 70,
+    );
+
+    expect(result, isNotNull);
+    expect(result, hasLength(2));
+    expect(fakePlatform.lastLimitCalls, isNotNull);
+    expect(fakePlatform.lastLimitCalls!.first, '3');
   });
 }

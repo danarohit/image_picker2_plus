@@ -1,10 +1,10 @@
-# image_picker2
+# image_picker2_plus
 
 A modern, **zero-permission** Flutter plugin for picking images and videos with a strict user-defined selection limit. Powered by the native **Android Photo Picker** (`MediaStore.ACTION_PICK_IMAGES`) and **iOS PHPicker** — no storage permissions required.
 
-[![pub package](https://img.shields.io/pub/v/image_picker2.svg)](https://pub.dev/packages/image_picker2)
+[![pub package](https://img.shields.io/pub/v/image_picker2_plus.svg)](https://pub.dev/packages/image_picker2_plus)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Platform](https://img.shields.io/badge/platform-android%20%7C%20ios-blue.svg)](https://pub.dev/packages/image_picker2)
+[![Platform](https://img.shields.io/badge/platform-android%20%7C%20ios-blue.svg)](https://pub.dev/packages/image_picker2_plus)
 
 ---
 
@@ -26,7 +26,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  image_picker2: ^1.0.0
+  image_picker2_plus: ^1.0.2
 ```
 
 Then run:
@@ -39,7 +39,7 @@ flutter pub get
 ## 🚀 Quick Start
 
 ```dart
-import 'package:image_picker2/image_picker2.dart';
+import 'package:image_picker2_plus/image_picker2.dart';
 
 // Pick up to 3 images
 final List<String>? images = await ImagePicker2.pickMedia(

@@ -1,3 +1,10 @@
+## 1.0.2
+
+* Added rich WhatsApp-style example UI for multi-select preview and captions.
+* Routed public `pickMedia` API through a proper platform interface.
+* Updated iOS podspec metadata and min iOS version to 14.0 to match PHPicker usage.
+* Fixed and modernized unit/widget/integration tests to match current API.
+
 ## 1.0.1
 
 * Fixed pub.dev scoring issues (shortened description length).

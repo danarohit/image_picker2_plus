@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow access to your photo library to pick images and videos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Allow saving edited media back to your library if needed.</string>
 </dict>
 </plist>

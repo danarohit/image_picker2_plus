@@ -1,6 +1,6 @@
-# image_picker2_example
+# image_picker2_plus_example
 
-Demonstrates how to use the image_picker2 plugin.
+Demonstrates how to use the image_picker2_plus plugin.
 
 ## Getting Started
 

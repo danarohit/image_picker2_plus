@@ -10,16 +10,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-import 'package:image_picker2/image_picker2.dart';
+import 'package:image_picker2_plus/image_picker2.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('getPlatformVersion test', (WidgetTester tester) async {
-    final ImagePicker2 plugin = ImagePicker2();
-    final String? version = await plugin.getPlatformVersion();
-    // The version string depends on the host platform running the test, so
-    // just assert that some non-empty string is returned.
-    expect(version?.isNotEmpty, true);
+  testWidgets('pickMedia does not throw', (WidgetTester tester) async {
+    await tester.runAsync(() async {
+      final List<String>? result = await ImagePicker2.pickMedia(
+        limit: 1,
+        type: PickerMediaType.image,
+      );
+
+      // On real devices this should either return null (cancelled)
+      // or a non-empty list of paths, but most important is that
+      // the call succeeds without throwing.
+      expect(result, anyOf(isNull, isA<List<String>>()));
+    });
   });
 }

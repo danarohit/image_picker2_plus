@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image_picker2/image_picker2_method_channel.dart';
+import 'package:image_picker2_plus/image_picker2.dart';
+import 'package:image_picker2_plus/image_picker2_method_channel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +13,10 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       channel,
       (MethodCall methodCall) async {
-        return '42';
+        if (methodCall.method == 'pickMedia') {
+          return <String>['/tmp/a.jpg', '/tmp/b.jpg'];
+        }
+        return null;
       },
     );
   });
@@ -21,7 +25,14 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
   });
 
-  test('getPlatformVersion', () async {
-    expect(await platform.getPlatformVersion(), '42');
+  test('pickMedia returns list of paths', () async {
+    final result = await platform.pickMedia(
+      limit: 2,
+      type: PickerMediaType.image,
+    );
+
+    expect(result, isNotNull);
+    expect(result, hasLength(2));
+    expect(result!.first, '/tmp/a.jpg');
   });
 }

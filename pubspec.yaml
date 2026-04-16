@@ -1,10 +1,10 @@
-name: image_picker2
-description: "A modern, zero-permission Flutter plugin to pick images and videos with OS-level selection limits and native compression."
-version: 1.0.1
-homepage: https://github.com/Roshandudhat
+name: image_picker2_plus
+description: "A modern, zero-permission Flutter plugin to pick images and videos with OS-level selection limits, native compression, and a rich WhatsApp-style example."
+version: 1.0.2
+homepage: https://github.com/Roshandudhat/image_picker2
 
 environment:
-  sdk: ^3.3.0
+  sdk: ^3.9.2
   flutter: '>=3.3.0'
 
 dependencies:
