@@ -143,7 +143,7 @@ if (result != null) {
 ## 🐛 Issues & Contributions
 
 Found a bug or have a feature request?
-👉 [Open an issue on GitHub](https://github.com/Roshandudhat/image_picker2/issues)
+👉 [Open an issue on GitHub](https://github.com/danarohit/image_picker2_plus/issues)
 
 Pull requests are welcome!
 
@@ -155,4 +155,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-Made with ❤️ by [Roshan Dudhat](https://github.com/Roshandudhat)
+Maintained by [danarohit](https://github.com/danarohit)

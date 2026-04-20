@@ -4,6 +4,7 @@
 * Routed public `pickMedia` API through a proper platform interface.
 * Updated iOS podspec metadata and min iOS version to 14.0 to match PHPicker usage.
 * Fixed and modernized unit/widget/integration tests to match current API.
+* Updated package ownership metadata and repository links for `image_picker2_plus`.
 
 ## 1.0.1
 

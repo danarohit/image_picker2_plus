@@ -10,9 +10,9 @@ Pod::Spec.new do |s|
 image_picker2_plus is a modern, zero-permission image & video picker for Flutter.
 It uses PHPickerViewController under the hood and exposes a simple Dart API.
                        DESC
-  s.homepage         = 'https://github.com/Roshandudhat/image_picker2'
+  s.homepage         = 'https://github.com/danarohit/image_picker2_plus'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Roshan Dudhat' => 'support@example.com' }
+  s.author           = { 'danarohit' => 'danarohit@example.com' }
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
